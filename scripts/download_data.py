@@ -12,4 +12,4 @@ with urllib.request.urlopen(ZIP_URL) as response, open(ZIP_PATH, "wb") as out_fi
     out_file.write(response.read())
 
 with zipfile.ZipFile(ZIP_PATH, "r") as z:
-    z.extractall(DEST_DIR)
+    z.extractall(DATA_DIR)
