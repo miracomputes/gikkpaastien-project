@@ -1,93 +1,81 @@
-# gikkpaastien-project
+# Running instructions
+**Place your installation and running instructions here.**
 
+# Data
+The World Development Indicators (WDI) database, published by the World Bank, is a comprehensive collection of global development data, providing key economic, social, and environmental statistics. It includes over 1,500 indicators covering more than 200 countries and territories, with data spanning several decades.
 
+The [WDI](https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators) dataset can be found [here](https://datacatalogfiles.worldbank.org/ddh-published/0037712/DR0095335/WDI_CSV_2026_02_25.zip). The datasets should be placed inside the [data/](data/)-folder. Download manually or use the [download](scripts/download_data.py) script.
 
-## Getting started
+The most important file is the `WDICSV.csv`-file.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+# Tasks
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Below is a couple of questions we want you to answer. After delivery, you will present your findings and we will discuss your code, analysis and implematation. You can use whatever tool you want to when solving the tasks, but it is expected that you can explain your solution(s) in detail.
 
-## Add your files
+1. Which country has experienced the largest increase in access to electricity?
+2. Find the 10 countries with the best access to electricity and the 10 countries with the worst access to electricity over the last 20 years. Create a new dataset that includes the indicators for those 20 countries only, and add a row showing the yearly mean. Present the new dataset.
+3. Identify other indicators that correlate with access to electricity. Show the correlation coefficients and discuss issues of causality and possible confounding factors.
+4. Can you identify any additional noteworthy findings? Present them with plots and accompanying analysis.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+# Delivery format
+Deliver your solution as one or more Jupyter notebooks that run end-to-end. Place them in the [notebooks/](notebooks/)-folder. [README.md](README.md) must contain installation and running instructions. Your delivery is a zipped file containing the entire repository.
 
+## Repository layout
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/gikkpaastien-group/gikkpaastien-project.git
-git branch -M main
-git push -uf origin main
+my-solution-project/
+├── .python-version (option A - see description below)
+├── pyproject.toml (option A)
+├── requirements.txt (option B)
+├── python_version.txt (option B)
+├── README.md
+├── notebooks/
+|   └── <your .ipynb-notebooks>
+├── scripts/
+|   ├── <any additional scripts>
+|   └── download_data.py
+└── data/
+    ├── <your generated dataset(s)>
+    └── <extracted csv-files - you do not have to deliver these>
 ```
 
-## Integrate with your tools
+Each notebook must be runnable from a fresh environment (after installing dependencies).
+At top of each notebook include:
+- Purpose and short description
+- Instructions (if any)
 
-* [Set up project integrations](https://gitlab.com/gikkpaastien-group/gikkpaastien-project/-/settings/integrations)
+Place all input files under [data/](data/).
+Reference data using relative paths in code, e.g.:
 
-## Collaborate with your team
+```Python
+pd.read_csv("data/custom_data.csv")
+Path("data/my_folder/custom_data.csv")
+```
+Do not include binary files.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Dependencies / Python version
+The notebooks must be runnable. You can specify dependencies and python version in two ways:
+### Option A — pyproject.toml + .python-version
 
-## Test and Deploy
+**pyproject.toml**:
+- include project metadata and dependencies (e.g. by using [uv](https://docs.astral.sh/uv/)).
 
-Use the built-in continuous integration in GitLab.
+**.python-version**:
+- single line with the python version (e.g., 3.11.4).
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+### Option B — requirements.txt + python_version.txt
 
-***
+**requirements.txt**:
 
-# Editing this README
+- List pip-installable packages (one per line, with versions pinned when possible).
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Example:
+```
+pandas==2.1.0
+scikit-learn==1.2.2
+```
+**python_version.txt**:
 
-## Suggestions for a good README
+- Single line with the major.minor version used (e.g., 3.11)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Good luck!
