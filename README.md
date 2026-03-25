@@ -85,9 +85,6 @@ scikit-learn==1.2.2
 
 - Single line with the major.minor version used (e.g., 3.11)
 
-
-Good luck!
-
 ### Option C — R: renv.lock
 We need to be able to run/compile your .Rmd-files.
 
