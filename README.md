@@ -88,7 +88,7 @@ scikit-learn==1.2.2
 
 Good luck!
 
-### Option C — R: .renv.lock
+### Option C — R: renv.lock
 We need to be able to run/compile your .Rmd-files.
 
 - Use renv when creating a project.
