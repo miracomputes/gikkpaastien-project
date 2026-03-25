@@ -96,4 +96,4 @@ We need to be able to run/compile your .Rmd-files.
 
 Remember to update `renv.lock`-file when installing packages.
 
-# Do not include binary files
+# Do not include binary files - Good luck!
