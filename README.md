@@ -58,11 +58,11 @@ Reference data using relative paths in code, e.g.:
 pd.read_csv("data/custom_data.csv")
 Path("data/my_folder/custom_data.csv")
 ```
-Do not include binary files.
 
-## Dependencies / Python version
-The notebooks must be runnable. You can specify dependencies and python version in two ways:
-### Option A — pyproject.toml + .python-version
+## Dependencies
+The notebooks must be runnable. You can specify dependencies in three ways:
+
+### Option A — Python: pyproject.toml + .python-version
 
 **pyproject.toml**:
 - include project metadata and dependencies (e.g. by using [uv](https://docs.astral.sh/uv/)).
@@ -70,7 +70,7 @@ The notebooks must be runnable. You can specify dependencies and python version 
 **.python-version**:
 - single line with the python version (e.g., 3.11.4).
 
-### Option B — requirements.txt + python_version.txt
+### Option B — Python: requirements.txt + python_version.txt
 
 **requirements.txt**:
 
@@ -88,8 +88,12 @@ scikit-learn==1.2.2
 
 Good luck!
 
-### Option C — .Rmd and R
-We need to be able to run/compile your .Rmd-files. remember to update renv.lock.lock-file when installing packages.
+### Option C — R: .renv.lock
+We need to be able to run/compile your .Rmd-files.
 
 - Use renv when creating a project.
 - Include `renv.lock` when you zip your project (and any other config-files needed for reproducing the environment).
+
+Remember to update `renv.lock`-file when installing packages.
+
+# Do not include binary files
