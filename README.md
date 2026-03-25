@@ -1,6 +1,7 @@
 # Running instructions
 **Place your installation and running instructions here.**
 
+
 # Data
 The World Development Indicators (WDI) database, published by the World Bank, is a comprehensive collection of global development data, providing key economic, social, and environmental statistics. It includes over 1,500 indicators covering more than 200 countries and territories, with data spanning several decades.
 
@@ -12,13 +13,19 @@ The most important file is the `WDICSV.csv`-file.
 
 Below is a couple of questions we want you to answer. After delivery, you will present your findings and we will discuss your code, analysis and implematation. You can use whatever tool you want to when solving the tasks, but it is expected that you can explain your solution(s) in detail.
 
-1. Which country has experienced the largest increase in access to electricity?
-2. Find the 10 countries with the best access to electricity and the 10 countries with the worst access to electricity over the last 20 years. Create a new dataset that includes the indicators for those 20 countries only, and add a row showing the yearly mean. Present the new dataset.
-3. Identify other indicators that correlate with access to electricity. Show the correlation coefficients and discuss issues of causality and possible confounding factors.
-4. Can you identify any additional noteworthy findings? Present them with plots and accompanying analysis.
+1.
+    1. Which country has experienced the largest increase in access to electricity?
+    2. Find the 10 countries with the best access to electricity and the 10 countries with the worst access to electricity over the last 20 years. For those 20 countries, create and present a new dataset containing the indicators below. Add a row containing the yearly mean.
+        - Access to electricity (% of population)
+        - Current account balance (% of GDP)
+        - Women Business and the Law Index Score (scale 1-100)
+        - Consumer price index
+        - Interest rate spread
+    3. Identify other indicators that correlate with access to electricity. Show the correlation coefficients and discuss issues of causality and possible confounding factors.
+2. Can you find anything else interesting in the data? Present your findings with plots and accompanying analysis.
 
 # Delivery format
-Deliver your solution as one or more Jupyter notebooks that run end-to-end. Place them in the [notebooks/](notebooks/)-folder. [README.md](README.md) must contain installation and running instructions. Your delivery is a zipped file containing the entire repository.
+Deliver your solution as one or more Jupyter notebooks (or .Rmd) that run end-to-end. Place them in the [notebooks/](notebooks/)-folder. [README.md](README.md) must contain installation and running instructions. Your delivery is a zipped file containing the entire repository.
 
 ## Repository layout
 ```
@@ -27,9 +34,10 @@ my-solution-project/
 ├── pyproject.toml (option A)
 ├── requirements.txt (option B)
 ├── python_version.txt (option B)
+├── renv.lock (option C)
 ├── README.md
 ├── notebooks/
-|   └── <your .ipynb-notebooks>
+|   └── <.ipynb-notebooks or .Rmd-files>
 ├── scripts/
 |   ├── <any additional scripts>
 |   └── download_data.py
@@ -79,3 +87,9 @@ scikit-learn==1.2.2
 
 
 Good luck!
+
+### Option C — .Rmd and R
+We need to be able to run/compile your .Rmd-files. remember to update renv.lock.lock-file when installing packages.
+
+- Use renv when creating a project.
+- Include `renv.lock` when you zip your project (and any other config-files needed for reproducing the environment).
