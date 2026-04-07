@@ -1,6 +1,12 @@
 # Running instructions
-**Place your installation and running instructions here.**
+The packages and the versions used for this project can be found in requirements.txt. The packages used are pandas, numpy and matplotlib. 
 
+There are in total three notebooks in this project: Del 1, Del 2 and Del 3. The notebooks should be read and run in the order listed in the previous sentence. 
+- Del 1 contains the soultion of the task 1.1 and the begninning of 1.2 (see the notebook for further details). 
+- Del 2 contains the remaining solution of task 1.2 and 1.3. 
+- Del 3 contains the solution of task 2. 
+
+The blocks in the notebook should be run in chronlogically order. 
 
 # Data
 The World Development Indicators (WDI) database, published by the World Bank, is a comprehensive collection of global development data, providing key economic, social, and environmental statistics. It includes over 1,500 indicators covering more than 200 countries and territories, with data spanning several decades.
